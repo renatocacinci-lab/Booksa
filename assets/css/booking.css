@@ -1,0 +1,107 @@
+/* Obrazac za rezervaciju termina. Boje se mogu prilagoditi preko CSS varijabli. */
+.rzt-booking {
+	--rzt-accent: #2563eb;
+	--rzt-accent-soft: #e8efff;
+	--rzt-text: #1f2328;
+	--rzt-muted: #6b7280;
+	--rzt-border: #e3e5e8;
+	--rzt-bg: #fff;
+	--rzt-radius: 10px;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 24px;
+	background: var(--rzt-bg);
+	border: 1px solid var(--rzt-border);
+	border-radius: 14px;
+	color: var(--rzt-text);
+	font-size: 16px;
+	line-height: 1.5;
+	box-sizing: border-box;
+}
+.rzt-booking *, .rzt-booking *::before, .rzt-booking *::after { box-sizing: border-box; }
+.rzt-loading, .rzt-muted { color: var(--rzt-muted); }
+.rzt-muted { font-size: 14px; margin: 0 0 12px; }
+.rzt-title { font-size: 20px; margin: 0 0 14px; line-height: 1.3; }
+
+/* Koraci */
+.rzt-steps { display: flex; gap: 8px; list-style: none; margin: 0 0 24px; padding: 0; counter-reset: none; }
+.rzt-steps li { flex: 1; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 3px solid var(--rzt-border); color: var(--rzt-muted); font-size: 14px; margin: 0; }
+.rzt-steps li.is-active { border-color: var(--rzt-accent); color: var(--rzt-text); font-weight: 600; }
+.rzt-steps li.is-done { border-color: var(--rzt-accent); }
+.rzt-steps__n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--rzt-border); font-size: 13px; flex: none; }
+.is-active .rzt-steps__n, .is-done .rzt-steps__n { background: var(--rzt-accent); color: #fff; }
+
+/* Usluge */
+.rzt-services { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.rzt-service { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 14px; background: #fff; border: 1.5px solid var(--rzt-border); border-radius: var(--rzt-radius); cursor: pointer; color: inherit; font: inherit; transition: border-color .15s, background .15s; }
+.rzt-service:hover { border-color: var(--rzt-accent); }
+.rzt-service.is-selected { border-color: var(--rzt-accent); background: var(--rzt-accent-soft); }
+.rzt-service__name { font-weight: 600; }
+.rzt-service__meta { font-size: 14px; color: var(--rzt-muted); }
+.rzt-service__desc { font-size: 13px; color: var(--rzt-muted); margin-top: 4px; }
+
+/* Polja */
+.rzt-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.rzt-field label { font-size: 14px; font-weight: 600; }
+.rzt-field input, .rzt-field select, .rzt-field textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--rzt-border); border-radius: 8px; font: inherit; background: #fff; color: inherit; }
+.rzt-field input:focus, .rzt-field select:focus, .rzt-field textarea:focus { outline: none; border-color: var(--rzt-accent); box-shadow: 0 0 0 3px var(--rzt-accent-soft); }
+.rzt-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 4px 0 8px; }
+.rzt-check input { margin-top: 4px; }
+.rzt-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* Kalendar */
+.rzt-datetime { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; margin-bottom: 8px; }
+.rzt-cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.rzt-cal__month { font-weight: 600; }
+.rzt-cal__arrow { width: 34px; height: 34px; border: 1px solid var(--rzt-border); background: #fff; border-radius: 8px; cursor: pointer; font-size: 20px; line-height: 1; color: inherit; }
+.rzt-cal__arrow:disabled { opacity: .35; cursor: default; }
+.rzt-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.rzt-cal__grid.is-loading { opacity: .5; }
+.rzt-cal__dow { text-align: center; font-size: 12px; color: var(--rzt-muted); padding: 4px 0; }
+.rzt-cal__day { aspect-ratio: 1; border: 0; border-radius: 8px; background: transparent; color: #b8bcc3; font: inherit; font-size: 14px; cursor: default; padding: 0; }
+.rzt-cal__day.is-available { background: var(--rzt-accent-soft); color: var(--rzt-text); font-weight: 600; cursor: pointer; }
+.rzt-cal__day.is-available:hover { outline: 2px solid var(--rzt-accent); }
+.rzt-cal__day.is-selected { background: var(--rzt-accent); color: #fff; }
+.rzt-slots__title { font-weight: 600; margin-bottom: 10px; }
+.rzt-slots__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.rzt-slot { padding: 9px 0; border: 1.5px solid var(--rzt-border); border-radius: 8px; background: #fff; font: inherit; font-size: 15px; cursor: pointer; color: inherit; }
+.rzt-slot:hover { border-color: var(--rzt-accent); }
+.rzt-slot.is-selected { background: var(--rzt-accent); border-color: var(--rzt-accent); color: #fff; }
+
+/* Sažetak */
+.rzt-summary { margin: 0 0 8px; border: 1px solid var(--rzt-border); border-radius: var(--rzt-radius); overflow: hidden; }
+.rzt-summary__row { display: grid; grid-template-columns: 140px 1fr; padding: 10px 14px; border-bottom: 1px solid var(--rzt-border); margin: 0; }
+.rzt-summary__row:last-child { border-bottom: 0; }
+.rzt-summary dt { color: var(--rzt-muted); font-size: 14px; }
+.rzt-summary dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+
+/* Navigacija */
+.rzt-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+.rzt-btn { padding: 11px 20px; border: 0; border-radius: 8px; background: var(--rzt-accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.rzt-btn:disabled { opacity: .45; cursor: default; }
+.rzt-btn--ghost { background: transparent; color: var(--rzt-text); border: 1.5px solid var(--rzt-border); }
+.rzt-error { color: #b42318; font-size: 14px; margin-top: 10px; min-height: 1px; }
+.rzt-error:empty { display: none; }
+
+/* Uspjeh */
+.rzt-success { text-align: center; padding: 24px 0; }
+.rzt-success__icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: #dcfce7; color: #15803d; font-size: 28px; font-weight: 700; }
+
+@media (max-width: 640px) {
+	.rzt-booking { padding: 16px; }
+	.rzt-datetime { grid-template-columns: 1fr; }
+	.rzt-steps__l { display: none; }
+	.rzt-steps li { justify-content: center; }
+	.rzt-summary__row { grid-template-columns: 1fr; }
+}
+
+/* Broj osoba i grupni termini */
+.rzt-persons { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 6px; }
+.rzt-persons .rzt-field { margin-bottom: 6px; }
+.rzt-total { font-weight: 700; font-size: 17px; margin: 6px 0 0; }
+.rzt-slot { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.rzt-slot__free { font-size: 11px; opacity: .75; }
+.rzt-paused { text-align: center; padding: 18px 8px; font-size: 17px; }
+.rzt-paused p { margin: 0; }
+
+.rzt-notice { background: #fff7e6; border: 1px solid #f5d9a8; color: #7a4b00; border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px; }
