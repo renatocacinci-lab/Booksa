@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rzt/booking-form",
+	"title": "Rezervacija termina",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Obrazac za online rezervaciju termina.",
+	"keywords": [ "rezervacija", "termin", "booking" ],
+	"textdomain": "rezervacije-termina",
+	"attributes": {
+		"serviceId": { "type": "number", "default": 0 },
+		"staffId": { "type": "number", "default": 0 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "rzt-block-editor"
+}
