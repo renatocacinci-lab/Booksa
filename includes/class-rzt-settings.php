@@ -33,6 +33,7 @@ class RZT_Settings {
 			'reminder_enabled'   => 1,
 			'reminder_hours'     => 24,
 			'from_name'          => get_bloginfo( 'name' ),
+			'from_email'         => '',
 			'bookings_paused'    => 0,
 			'paused_message'     => 'Online rezervacije trenutno nisu moguće. Pratite nas za informacije o početku sezone.',
 			'open_from'          => '',

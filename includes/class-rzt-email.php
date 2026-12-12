@@ -105,6 +105,10 @@ class RZT_Email {
 	/**
 	 * Šalje običan tekstualni e-mail.
 	 *
+	 * Ako je u postavkama upisan "E-mail pošiljatelja", koristi se i kao From
+	 * i kao povratna adresa (envelope sender). Tako mail prolazi SPF/DMARC
+	 * provjeru domene pošiljatelja.
+	 *
 	 * @param string $to       Primatelj.
 	 * @param string $subject  Naslov.
 	 * @param string $body     Tekst.
@@ -112,16 +116,45 @@ class RZT_Email {
 	 * @return bool
 	 */
 	public static function send( $to, $subject, $body, $reply_to = '' ) {
-		$from_name = str_replace( array( "\r", "\n", '"' ), '', (string) RZT_Settings::get( 'from_name' ) );
-		$headers   = array( 'Content-Type: text/plain; charset=UTF-8' );
-		$domain    = wp_parse_url( home_url(), PHP_URL_HOST );
-		$domain    = preg_replace( '/^www\./', '', (string) $domain );
-		if ( $from_name && $domain ) {
-			$headers[] = sprintf( 'From: "%s" <wordpress@%s>', $from_name, $domain );
+		$from_name  = str_replace( array( "\r", "\n", '"' ), '', (string) RZT_Settings::get( 'from_name' ) );
+		$from_email = sanitize_email( (string) RZT_Settings::get( 'from_email' ) );
+		$headers    = array( 'Content-Type: text/plain; charset=UTF-8' );
+
+		if ( is_email( $from_email ) ) {
+			$headers[] = $from_name ? sprintf( 'From: "%s" <%s>', $from_name, $from_email ) : 'From: ' . $from_email;
+		} else {
+			$domain = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+			if ( $from_name && $domain ) {
+				$headers[] = sprintf( 'From: "%s" <wordpress@%s>', $from_name, $domain );
+			}
+			$from_email = '';
 		}
 		if ( $reply_to && is_email( $reply_to ) ) {
 			$headers[] = 'Reply-To: ' . $reply_to;
 		}
-		return wp_mail( $to, wp_specialchars_decode( $subject ), $body, $headers );
+
+		$set_sender = static function ( $phpmailer ) use ( $from_email ) {
+			if ( $from_email ) {
+				$phpmailer->Sender = $from_email; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+			}
+		};
+		$log_error = static function ( $error ) {
+			update_option(
+				'rzt_last_mail_error',
+				array(
+					'time'    => current_time( 'mysql' ),
+					'message' => is_wp_error( $error ) ? $error->get_error_message() : 'Nepoznata greška.',
+				),
+				false
+			);
+		};
+
+		add_action( 'phpmailer_init', $set_sender );
+		add_action( 'wp_mail_failed', $log_error );
+		$sent = wp_mail( $to, wp_specialchars_decode( $subject ), $body, $headers );
+		remove_action( 'phpmailer_init', $set_sender );
+		remove_action( 'wp_mail_failed', $log_error );
+
+		return (bool) $sent;
 	}
 }
