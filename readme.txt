@@ -1,8 +1,8 @@
-=== Rezervacije termina ===
-Plugin URI: https://lynx-digital.net/
+=== Booksa ===
+Plugin URI: https://github.com/renatocacinci-lab/Booksa
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 
 Online rezervacija termina za salone, ordinacije, servise i slično.
@@ -50,6 +50,9 @@ REST: `GET /wp-json/rzt/v1/services`, `/days`, `/slots`, `POST /book`.
 Boje obrasca mijenjaju se CSS varijablama na `.rzt-booking` (npr. `--rzt-accent`).
 
 == Changelog ==
+
+= 1.2.2 =
+* Plugin je preimenovan u Booksa. Mapa, postavke i podaci su ostali isti, pa nadogradnja radi kao i do sada.
 
 = 1.2.1 =
 * Postavka "E-mail pošiljatelja": koristi se kao From i povratna adresa (bolja dostava, SPF/DMARC).

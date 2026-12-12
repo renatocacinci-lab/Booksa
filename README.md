@@ -1,8 +1,10 @@
-# Rezervacije termina
+# Booksa
 
 WordPress plugin za online rezervaciju termina, sa sučeljem na hrvatskom. Namijenjen je salonima, ordinacijama, servisima, adrenalinskim parkovima i sličnim djelatnostima.
 
 Autor: [Lynx digital](https://lynx-digital.net/)
+
+> Plugin se ranije zvao **Rezervacije termina**. Mapa plugina (`rezervacije-termina`), shortcode `[rezervacije]` i sve postavke ostali su isti, pa se nadograđuje bez ikakvih promjena.
 
 ## Mogućnosti
 

@@ -1,8 +1,9 @@
 <?php
 /**
- * Plugin Name:       Rezervacije termina
+ * Plugin Name:       Booksa
+ * Plugin URI:        https://github.com/renatocacinci-lab/Booksa
  * Description:       Online rezervacija termina: usluge, zaposlenici, radno vrijeme, kalendar i e-mail obavijesti.
- * Version:           1.2.1
+ * Version:           1.2.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Lynx digital
@@ -15,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RZT_VERSION', '1.2.1' );
+define( 'RZT_VERSION', '1.2.2' );
 define( 'RZT_DB_VERSION', '1.1.0' );
 define( 'RZT_FILE', __FILE__ );
 define( 'RZT_DIR', plugin_dir_path( __FILE__ ) );
