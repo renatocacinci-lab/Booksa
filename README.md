@@ -54,7 +54,7 @@ Autor: [Lynx digital](https://lynx-digital.net/)
 
 ## Napomene
 
-- E-mailovi se šalju preko `wp_mail()`. Za pouzdanu dostavu preporučuje se SMTP plugin.
+- E-mailovi se šalju preko `wp_mail()`. U **Postavke → E-mail pošiljatelja** upišite adresu na domeni koja smije slati s vašeg servera (SPF/DMARC). Plugin je koristi i kao povratnu adresu. Ispravnost slanja provjerite gumbom **Pošalji testni e-mail**. Za najpouzdaniju dostavu preporučuje se SMTP plugin.
 - Podsjetnici se šalju preko WP Crona. Za točno slanje postavite pravi cron na poslužitelju.
 - Ako stranica koristi cache, izuzmite putanju `/wp-json/rzt/v1/`.
 - Brisanjem plugina podaci ostaju u bazi. Za potpuno brisanje dodajte u `wp-config.php`:

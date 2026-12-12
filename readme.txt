@@ -2,7 +2,7 @@
 Plugin URI: https://lynx-digital.net/
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 
 Online rezervacija termina za salone, ordinacije, servise i slično.
@@ -48,3 +48,18 @@ Online rezervacija termina za salone, ordinacije, servise i slično.
 Akcije: `rzt_appointment_created( $id, $from_admin )`, `rzt_appointment_status_changed( $id, $new, $old )`, `rzt_customer_cancelled( $id )`.
 REST: `GET /wp-json/rzt/v1/services`, `/days`, `/slots`, `POST /book`.
 Boje obrasca mijenjaju se CSS varijablama na `.rzt-booking` (npr. `--rzt-accent`).
+
+== Changelog ==
+
+= 1.2.1 =
+* Postavka "E-mail pošiljatelja": koristi se kao From i povratna adresa (bolja dostava, SPF/DMARC).
+* Gumb za testni e-mail u postavkama i prikaz zadnje greške pri slanju.
+
+= 1.2.0 =
+* Godišnje razdoblje zatvaranja (npr. 1.11.–31.3.), kalendar se otvara na prvom slobodnom mjesecu.
+
+= 1.1.0 =
+* Grupni termini s kapacitetom, odrasli i djeca, korak po usluzi, privremeno zatvaranje rezervacija.
+
+= 1.0.0 =
+* Prvo izdanje.
