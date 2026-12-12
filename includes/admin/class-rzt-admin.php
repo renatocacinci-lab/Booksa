@@ -211,8 +211,8 @@ class RZT_Admin {
 		delete_option( 'rzt_last_mail_error' );
 		$sent = RZT_Email::send(
 			$to,
-			'Testni e-mail: Rezervacije termina',
-			"Ovo je testni e-mail iz plugina Rezervacije termina na stranici " . home_url( '/' ) . ".\n\nAko ste ga primili, slanje obavijesti radi.\n\nPošiljatelj: " . ( RZT_Settings::get( 'from_email' ) ? RZT_Settings::get( 'from_email' ) : 'zadana adresa WordPressa' )
+			'Testni e-mail: Booksa',
+			"Ovo je testni e-mail iz plugina Booksa na stranici " . home_url( '/' ) . ".\n\nAko ste ga primili, slanje obavijesti radi.\n\nPošiljatelj: " . ( RZT_Settings::get( 'from_email' ) ? RZT_Settings::get( 'from_email' ) : 'zadana adresa WordPressa' )
 		);
 		$err = get_option( 'rzt_last_mail_error' );
 		if ( $sent ) {
