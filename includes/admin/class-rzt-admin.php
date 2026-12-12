@@ -36,6 +36,7 @@ class RZT_Admin {
 			'rzt_add_days_off',
 			'rzt_delete_day_off',
 			'rzt_save_settings',
+			'rzt_test_email',
 		);
 		foreach ( $actions as $action ) {
 			add_action( 'admin_post_' . $action, array( __CLASS__, 'handle_' . substr( $action, 4 ) ) );
@@ -195,6 +196,31 @@ class RZT_Admin {
 	 */
 	private static function clean_time( $v ) {
 		return preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', $v ) ? $v : '';
+	}
+
+	/**
+	 * Šalje testni e-mail i prikazuje rezultat.
+	 */
+	public static function handle_test_email() {
+		self::guard( 'rzt_test_email' );
+		$to = sanitize_email( self::post( 'test_to' ) );
+		if ( ! is_email( $to ) ) {
+			self::flash( 'Upišite ispravnu adresu za testni e-mail.', 'error' );
+			self::go( self::url( 'rzt-settings' ) );
+		}
+		delete_option( 'rzt_last_mail_error' );
+		$sent = RZT_Email::send(
+			$to,
+			'Testni e-mail: Rezervacije termina',
+			"Ovo je testni e-mail iz plugina Rezervacije termina na stranici " . home_url( '/' ) . ".\n\nAko ste ga primili, slanje obavijesti radi.\n\nPošiljatelj: " . ( RZT_Settings::get( 'from_email' ) ? RZT_Settings::get( 'from_email' ) : 'zadana adresa WordPressa' )
+		);
+		$err = get_option( 'rzt_last_mail_error' );
+		if ( $sent ) {
+			self::flash( sprintf( 'Testni e-mail predan je serveru za slanje na %s. Provjerite sanduče i mapu Spam.', $to ) );
+		} else {
+			self::flash( 'Slanje nije uspjelo' . ( $err ? ': ' . $err['message'] : '.' ), 'error' );
+		}
+		self::go( self::url( 'rzt-settings' ) );
 	}
 
 	/**
@@ -653,6 +679,8 @@ class RZT_Admin {
 		$s['reminder_enabled']   = self::post( 'reminder_enabled' ) ? 1 : 0;
 		$s['reminder_hours']     = max( 1, min( 168, absint( self::post( 'reminder_hours' ) ) ) );
 		$s['from_name']          = self::post( 'from_name' );
+		$from_email              = sanitize_email( self::post( 'from_email' ) );
+		$s['from_email']         = is_email( $from_email ) ? $from_email : '';
 		$s['success_message']    = self::post_textarea( 'success_message' );
 		$s['bookings_paused']    = self::post( 'bookings_paused' ) ? 1 : 0;
 		$s['paused_message']     = self::post_textarea( 'paused_message' );

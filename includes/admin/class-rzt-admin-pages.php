@@ -803,6 +803,7 @@ class RZT_Admin_Pages {
 					<h2>Obavijesti</h2>
 					<table class="form-table">
 						<tr><th><label for="from_name">Ime pošiljatelja</label></th><td><input class="regular-text" name="from_name" id="from_name" value="<?php echo esc_attr( $s['from_name'] ); ?>"></td></tr>
+						<tr><th><label for="from_email">E-mail pošiljatelja</label></th><td><input class="regular-text" type="email" name="from_email" id="from_email" value="<?php echo esc_attr( $s['from_email'] ); ?>" placeholder="npr. info@vasadomena.hr"><p class="description">Preporučeno. Adresa na domeni koja smije slati s ovog servera (SPF/DMARC). Koristi se kao pošiljatelj i povratna adresa, a odgovori klijenata stižu na nju. Ako je prazno, koristi se wordpress@<?php echo esc_html( preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ); ?>, što mnogi poslužitelji (npr. Gmail) odbijaju.</p></td></tr>
 						<tr><th><label for="admin_email">E-mail administratora</label></th><td><input class="regular-text" type="email" name="admin_email" id="admin_email" value="<?php echo esc_attr( $s['admin_email'] ); ?>"></td></tr>
 						<tr><th>Slanje</th><td>
 							<?php $chk( 'notify_admin', 'Obavijesti administratora o novoj rezervaciji' ); ?>
@@ -825,6 +826,21 @@ class RZT_Admin_Pages {
 
 				<p class="submit"><button class="button button-primary button-large">Spremi postavke</button></p>
 			</form>
+
+			<div class="rzt-panel">
+				<h2>Testni e-mail</h2>
+				<?php $err = get_option( 'rzt_last_mail_error' ); ?>
+				<?php if ( $err ) : ?>
+					<div class="notice notice-error inline"><p><strong>Zadnja greška pri slanju</strong> (<?php echo esc_html( mysql2date( 'd.m.Y. H:i', $err['time'] ) ); ?>): <?php echo esc_html( $err['message'] ); ?></p></div>
+				<?php endif; ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="rzt-filters">
+					<?php wp_nonce_field( 'rzt_test_email' ); ?>
+					<input type="hidden" name="action" value="rzt_test_email">
+					<input type="email" class="regular-text" name="test_to" value="<?php echo esc_attr( $s['admin_email'] ); ?>" required>
+					<button class="button">Pošalji testni e-mail</button>
+				</form>
+				<p class="description">Najprije spremite postavke. Test koristi trenutno spremljenog pošiljatelja.</p>
+			</div>
 		</div>
 		<?php
 	}
